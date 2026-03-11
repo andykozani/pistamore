@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pistamore — Premium Pistachio Cream</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Playfair+Display:ital,wght@0,400;1,400;1,600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      /* Brand style guide exact colors */
+      --cream:        #FDF4E3;   /* Creamy Pistachio — background */
+      --cream-dark:   #f0e8d0;   /* slightly deeper cream */
+      --forest:       #3C6339;   /* Deep Forest Pistachio — primary dark */
+      --forest-deep:  #2a4828;   /* darker variant */
+      --pistachio:    #A5CF8E;   /* Pistachio Leaf Green — accents/headings */
+      --warm:         #D9A06F;   /* Warm artisanal — highlights */
+      --heart-red:    #E03131;   /* Brand Heart Red — accent only */
+      --text:         #3C6339;
+      --text-body:    #4a5a3a;
+      --text-muted:   #7a8f6a;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Montserrat', sans-serif;
+      line-height: 1.05;
+      font-weight: 800;
+    }
+
+    /* Wavy underline decoration */
+    .wave-line {
+      display: block;
+      width: 56px;
+      height: 6px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 6'%3E%3Cpath d='M0,3 C9,0 18,6 28,3 C38,0 47,6 56,3' stroke='%23A5CF8E' stroke-width='2.5' fill='none'/%3E%3C/svg%3E") center/cover no-repeat;
+      margin: 14px auto 0;
+    }
+    .wave-line.left { margin-left: 0; }
+    .wave-line.warm {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 6'%3E%3Cpath d='M0,3 C9,0 18,6 28,3 C38,0 47,6 56,3' stroke='%23D9A06F' stroke-width='2.5' fill='none'/%3E%3C/svg%3E");
+    }
+
+    /* Marquee */
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track { animation: marquee 28s linear infinite; display: flex; width: max-content; }
+
+    /* Hover card lift */
+    .card-lift { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+    .card-lift:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(43,58,28,0.12); }
+
+    /* Button styles */
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--forest); color: var(--cream);
+      padding: 16px 36px; font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      border: 2px solid var(--forest); border-radius: 4px;
+      transition: background 0.25s, border-color 0.25s, transform 0.15s;
+      text-decoration: none; cursor: pointer;
+    }
+    .btn-primary:hover { background: #2a4828; border-color: #2a4828; transform: translateY(-1px); }
+
+    .btn-pistachio {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--pistachio); color: var(--forest);
+      padding: 16px 36px; font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      border: 2px solid var(--pistachio); border-radius: 4px;
+      transition: background 0.25s, border-color 0.25s, transform 0.15s;
+      text-decoration: none; cursor: pointer;
+    }
+    .btn-pistachio:hover { background: #8fbe76; border-color: #8fbe76; transform: translateY(-1px); }
+
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: transparent; color: var(--forest);
+      padding: 14px 36px; font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      border: 2px solid var(--forest); border-radius: 4px;
+      transition: background 0.25s, color 0.25s;
+      text-decoration: none; cursor: pointer;
+    }
+    .btn-outline:hover { background: var(--forest); color: var(--cream); }
+
+    .btn-outline-light {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: transparent; color: var(--cream);
+      padding: 14px 36px; font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      border: 2px solid rgba(253,244,227,0.5); border-radius: 4px;
+      transition: background 0.25s, color 0.25s, border-color 0.25s;
+      text-decoration: none; cursor: pointer;
+    }
+    .btn-outline-light:hover { background: var(--cream); color: var(--forest); border-color: var(--cream); }
+
+    .btn-warm {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--warm); color: #fff;
+      padding: 16px 36px; font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      border: 2px solid var(--warm); border-radius: 4px;
+      transition: background 0.25s;
+      text-decoration: none; cursor: pointer;
+    }
+    .btn-warm:hover { background: #c08a5a; border-color: #c08a5a; }
+
+    /* Section divider */
+    .divider {
+      width: 100%; height: 1px;
+      background: linear-gradient(to right, transparent, var(--forest), transparent);
+      opacity: 0.2;
+    }
+
+    select {
+      -webkit-appearance: none; appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%232b3a1c' d='M0 0l5 6 5-6z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 36px;
+    }
+
+    /* Table hover rows */
+    tbody tr:hover td { background: rgba(127,168,50,0.05); }
+  </style>
+</head>
+<body>
+
+  <!-- ─── ANNOUNCEMENT BAR ─── -->
+  <div style="background: var(--forest); color: var(--pistachio);" class="text-center py-2.5 text-xs font-medium tracking-[0.2em] uppercase">
+    Now supplying bakeries &amp; professional kitchens across Los Angeles &nbsp;·&nbsp;
+    <a href="#products" style="color:var(--pistachio); text-decoration:underline; text-underline-offset:3px;" class="hover:text-white transition-colors">Shop the Range →</a>
+  </div>
+
+  <!-- ─── HEADER ─── -->
+  <header style="background: var(--cream); border-bottom: 1px solid rgba(60,99,57,0.12);" class="sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-8 h-20 flex items-center justify-between">
+
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-2.5 no-underline">
+        <!-- Brand heart-leaf icon approximation -->
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="40" height="40" rx="4" fill="#3C6339"/>
+          <!-- Heart shape -->
+          <path d="M20 30 C20 30 8 22 8 15 C8 11 11 8 15 8 C17.5 8 19.5 9.5 20 11 C20.5 9.5 22.5 8 25 8 C29 8 32 11 32 15 C32 22 20 30 20 30Z" fill="#A5CF8E" opacity="0.9"/>
+          <!-- Leaf inside heart -->
+          <path d="M20 13 C20 13 23 16 22 21 C21.5 23 20 25 20 25 C20 25 18.5 23 18 21 C17 16 20 13 20 13Z" fill="#FDF4E3" opacity="0.7"/>
+        </svg>
+        <div style="line-height:1;">
+          <span style="font-family:'Montserrat',sans-serif; font-size:20px; font-weight:800; color:var(--forest); letter-spacing:-0.01em; display:block;">Pistamore</span>
+          <span style="font-family:'Playfair Display',serif; font-size:10px; font-style:italic; color:var(--text-muted); letter-spacing:0.05em;">Spreading Pistachio Love</span>
+        </div>
+      </a>
+
+      <!-- Nav -->
+      <nav class="hidden md:flex items-center gap-9">
+        <a href="#products" style="color:var(--text-muted); font-family:'Montserrat',sans-serif; font-size:11px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; text-decoration:none;" class="hover:text-[#3C6339] transition-colors">Products</a>
+        <a href="#about" style="color:var(--text-muted); font-family:'Montserrat',sans-serif; font-size:11px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; text-decoration:none;" class="hover:text-[#3C6339] transition-colors">Our Story</a>
+        <a href="#wholesale" style="color:var(--text-muted); font-family:'Montserrat',sans-serif; font-size:11px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; text-decoration:none;" class="hover:text-[#3C6339] transition-colors">Wholesale</a>
+        <a href="#recipes" style="color:var(--text-muted); font-family:'Montserrat',sans-serif; font-size:11px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; text-decoration:none;" class="hover:text-[#3C6339] transition-colors">Recipes</a>
+        <a href="#contact" style="color:var(--text-muted); font-family:'Montserrat',sans-serif; font-size:11px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; text-decoration:none;" class="hover:text-[#3C6339] transition-colors">Contact</a>
+      </nav>
+
+      <!-- CTA -->
+      <a href="#products" class="btn-primary" style="padding:11px 22px; font-size:11px;">Order Now →</a>
+    </div>
+  </header>
+
+  <!-- ─── HERO ─── -->
+  <section style="background: var(--pistachio); min-height: 620px; position:relative; overflow:hidden;" class="flex items-center">
+
+    <!-- Decorative circles -->
+    <div style="position:absolute; right:-120px; top:-80px; width:600px; height:600px; background:var(--pistachio); border-radius:50%; opacity:0.07;"></div>
+    <div style="position:absolute; right:80px; bottom:-140px; width:420px; height:420px; background:var(--pistachio); border-radius:50%; opacity:0.06;"></div>
+    <div style="position:absolute; left:-60px; top:50%; transform:translateY(-50%); width:300px; height:300px; background:var(--warm); border-radius:50%; opacity:0.05;"></div>
+
+    <div class="max-w-6xl mx-auto px-8 py-16 w-full relative" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center;">
+
+      <!-- LEFT: Text -->
+      <div>
+        <!-- Eyebrow -->
+        <div style="display:inline-flex; align-items:center; gap:10px; background:rgba(165,207,142,0.12); border:1px solid rgba(165,207,142,0.25); border-radius:4px; padding:7px 14px; margin-bottom:28px;">
+          <span style="width:6px; height:6px; background:var(--pistachio); border-radius:50%; flex-shrink:0;"></span>
+          <span style="font-family:'Montserrat',sans-serif; font-size:11px; font-weight:600; color:var(--pistachio); letter-spacing:0.18em; text-transform:uppercase;">For Chefs &amp; Bakers · Los Angeles</span>
+        </div>
+
+        <!-- Main headline -->
+        <h1 style="font-family:'Montserrat',sans-serif; font-size:clamp(38px,5vw,64px); font-weight:900; color:var(--cream); line-height:1.0; margin-bottom:10px; text-transform:uppercase; letter-spacing:-0.02em;">
+          Elevate<br/>Every<br/>
+          <span style="color:var(--pistachio);">Creation.</span>
+        </h1>
+
+        <!-- Italic slogan -->
+        <p style="font-family:'Playfair Display',serif; font-size:20px; font-style:italic; color:var(--warm); margin-bottom:24px; letter-spacing:0.02em;">
+          Spreading Pistachio Love
+        </p>
+
+        <!-- Description -->
+        <p style="font-family:'Inter',sans-serif; font-size:16px; color:rgba(253,244,227,0.72); max-width:440px; line-height:1.8; margin-bottom:36px;">
+          Pipe it, spread it, swirl it. Pistamore's premium artisanal pistachio cream gives your bakery, doughnut shop, or professional kitchen a consistency and flavor that won't let you down.
+        </p>
+
+        <!-- CTAs -->
+        <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap;">
+          <a href="#products" class="btn-pistachio" style="font-size:12px; padding:16px 32px;">
+            Shop Products &nbsp;→
+          </a>
+          <a href="#wholesale" class="btn-outline-light" style="font-size:12px; padding:14px 32px;">
+            Wholesale Pricing
+          </a>
+        </div>
+
+        <!-- Social proof strip -->
+        <div style="display:flex; align-items:center; gap:24px; margin-top:40px; padding-top:32px; border-top:1px solid rgba(165,207,142,0.15);">
+          <div>
+            <p style="font-family:'Montserrat',sans-serif; font-size:22px; font-weight:800; color:var(--cream);">100%</p>
+            <p style="font-size:12px; color:rgba(253,244,227,0.5); letter-spacing:0.05em;">Pure Pistachio</p>
+          </div>
+          <div style="width:1px; height:36px; background:rgba(165,207,142,0.15);"></div>
+          <div>
+            <p style="font-family:'Montserrat',sans-serif; font-size:22px; font-weight:800; color:var(--cream);">No Fillers</p>
+            <p style="font-size:12px; color:rgba(253,244,227,0.5); letter-spacing:0.05em;">No Artificial Additives</p>
+          </div>
+          <div style="width:1px; height:36px; background:rgba(165,207,142,0.15);"></div>
+          <div>
+            <p style="font-family:'Montserrat',sans-serif; font-size:22px; font-weight:800; color:var(--cream);">LA-Made</p>
+            <p style="font-size:12px; color:rgba(253,244,227,0.5); letter-spacing:0.05em;">Wholesale Ready</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Product visual -->
+      <div style="position:relative; display:flex; justify-content:center; align-items:center;">
+
+        <!-- Glow -->
+        <div style="position:absolute; width:380px; height:380px; background:var(--pistachio); border-radius:50%; opacity:0.12; filter:blur(60px);"></div>
+
+        <!-- Main product image -->
+        <img
+          src="https://placehold.co/420x480/A5CF8E/3C6339?text=Pistamore%0APistachio+Cream"
+          alt="Pistamore Premium Pistachio Cream Jar"
+          style="width:360px; height:420px; object-fit:cover; border-radius:8px; position:relative; z-index:1; box-shadow:0 32px 80px rgba(0,0,0,0.35);"
+        />
+
+        <!-- Floating feature card — top right -->
+        <div style="position:absolute; top:0px; right:-10px; background:var(--cream); border-radius:8px; padding:14px 18px; z-index:2; box-shadow:0 8px 32px rgba(0,0,0,0.2); min-width:150px;">
+          <p style="font-size:10px; font-family:'Montserrat',sans-serif; font-weight:600; color:var(--text-muted); letter-spacing:0.15em; text-transform:uppercase; margin-bottom:4px;">Baker's Blend</p>
+          <p style="font-family:'Montserrat',sans-serif; font-size:15px; font-weight:800; color:var(--forest); line-height:1.2;">Bake-Stable<br/>Formula</p>
+        </div>
+
+        <!-- Floating feature card — bottom left -->
+        <div style="position:absolute; bottom:30px; left:-20px; background:var(--warm); border-radius:8px; padding:14px 18px; z-index:2; box-shadow:0 8px 32px rgba(0,0,0,0.2);">
+          <p style="font-size:10px; font-family:'Montserrat',sans-serif; font-weight:600; color:rgba(255,255,255,0.7); letter-spacing:0.15em; text-transform:uppercase; margin-bottom:4px;">Trusted By</p>
+          <p style="font-family:'Montserrat',sans-serif; font-size:15px; font-weight:800; color:#fff; line-height:1.2;">Chefs &amp; Bakeries<br/>Across LA</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─── LOGO MARQUEE ─── -->
+  <div style="background: var(--pistachio); overflow:hidden; padding: 14px 0; border-top:3px solid var(--forest); border-bottom:3px solid var(--forest);">
+    <div class="marquee-track" style="align-items:center;">
+      <!-- Set A -->
+      <span style="color:var(--forest); font-family:'Montserrat',sans-serif; font-size:11px; font-weight:700; letter-spacing:0.22em; text-transform:uppercase; padding:0 32px; white-space:nowrap;">Pistamore</span>
+      <span style="color:var(--forest); opacity:0.4; padding:0 8px; font-size:14px;">✦</span>
+      <span style="color:var(--forest); font-family:'Montserrat',sans-serif; font-size:11px; font-weight:700; letter-spacing:0.22em; text-transform:uppercase; padding:0 32px; white-space:nowrap;">Premium Pistachio Cream</span>
+      <span style="color:var(--forest); opacity:0.4; padding:0 8px; font-size:14px;">✦</span>
+      <span style="color:var(--forest); font-family:'Playfair Display',serif; font-size:13px; font-style:italic; padding:0 32px; white-space:nowrap;">Spreading Pistachio Love</span>
+      <span style="color:var(--forest); opacity:0.4; padding:0 8px; font-size:14px;">✦</span>
+      <span style="color:var(--forest); font-family:'Montserrat',sans-serif; font-size:11px; font-weight:700; letter-spacing:0.22em; text-transform:uppercase; padding:0 32px; white-space:nowrap;">Wholesale Los Angeles</span>
+      <span style="color:var(--forest); opacity:0.4; padding:0 8px; font-size:14px;">✦</span>
+      <span style="color:var(--forest); font-family:'Montserrat',sans-serif; font-size:11px; font-weight:700; letter-spacing:0.22em; text-transform:uppercase; padding:0 32px; white-space:nowrap;">For Chefs &amp; Bakers</span>
+      <span style="color:var(--forest); opacity:0.4; padding:0 8px; font-size:14px;">✦</span>
+      <span style="color:var(--forest); font-family:'Montserrat',sans-serif; font-size:11px; font-weight:700; letter-spacing:0.22em; text-transform:uppercase; padding:0 32px; white-space:nowrap;">No Fillers. Just Flavor.</span>
+      <span style="color:var(--forest); opacity:0.4; padding:0 8px; font-size:14px;">✦</span>
+      <!-- Set B (duplicate for seamless) -->
+      <span style="color:var(--forest); font-family:'Montserrat',sans-serif; font-size:11px; font-weight:700; letter-spacing:0.22em; text-transform:uppercase; padding:0 32px; white-space:nowrap;">Pistamore</span>
+      <span style="color:var(--forest); opacity:0.4; padding:0 8px; font-size:14px;">✦</span>
+      <span style="color:var(--forest); font-family:'Montserrat',sans-serif; font-size:11px; font-weight:700; letter-spacing:0.22em; text-transform:uppercase; padding:0 32px; white-space:nowrap;">Premium Pistachio Cream</span>
+      <span style="color:var(--forest); opacity:0.4; padding:0 8px; font-size:14px;">✦</span>
+      <span style="color:var(--forest); font-family:'Playfair Display',serif; font-size:13px; font-style:italic; padding:0 32px; white-space:nowrap;">Spreading Pistachio Love</span>
+      <span style="color:var(--forest); opacity:0.4; padding:0 8px; font-size:14px;">✦</span>
+      <span style="color:var(--forest); font-family:'Montserrat',sans-serif; font-size:11px; font-weight:700; letter-spacing:0.22em; text-transform:uppercase; padding:0 32px; white-space:nowrap;">Wholesale Los Angeles</span>
+      <span style="color:var(--forest); opacity:0.4; padding:0 8px; font-size:14px;">✦</span>
+      <span style="color:var(--forest); font-family:'Montserrat',sans-serif; font-size:11px; font-weight:700; letter-spacing:0.22em; text-transform:uppercase; padding:0 32px; white-space:nowrap;">For Chefs &amp; Bakers</span>
+      <span style="color:var(--forest); opacity:0.4; padding:0 8px; font-size:14px;">✦</span>
+      <span style="color:var(--forest); font-family:'Montserrat',sans-serif; font-size:11px; font-weight:700; letter-spacing:0.22em; text-transform:uppercase; padding:0 32px; white-space:nowrap;">No Fillers. Just Flavor.</span>
+      <span style="color:var(--forest); opacity:0.4; padding:0 8px; font-size:14px;">✦</span>
+    </div>
+  </div>
+
+  <!-- ─── OUR METHOD ─── -->
+  <section id="about" style="background: var(--forest); padding: 96px 0;">
+    <div class="max-w-6xl mx-auto px-8">
+      <div class="text-center mb-16">
+        <p style="color:var(--pistachio); font-size:11px; letter-spacing:0.3em; text-transform:uppercase; font-weight:500;" class="mb-4">How We Work</p>
+        <h2 style="font-size:clamp(32px,4vw,48px); color:var(--cream); font-weight:600;">
+          <em style="color:var(--pistachio); font-style:italic;">Our</em> Method
+        </h2>
+        <span class="wave-line warm"></span>
+        <p style="color:rgba(240,236,224,0.6); max-width:520px; margin: 24px auto 0; font-size:15px; line-height:1.8;">
+          We produce our pistachio cream through a precise selection of premium raw materials and a carefully controlled process — ensuring every batch meets our exacting standard.
+        </p>
+      </div>
+
+      <!-- 3-column steps -->
+      <div class="grid grid-cols-3 gap-8">
+        <div style="border:1px solid rgba(200,217,124,0.15); border-radius:2px; padding:40px 32px;" class="card-lift">
+          <div style="width:48px; height:48px; background:rgba(127,168,50,0.15); border-radius:2px; display:flex; align-items:center; justify-content:center; margin-bottom:24px;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c8d97c" stroke-width="1.5"><path d="M12 2C8 2 4 6 4 10c0 6 8 12 8 12s8-6 8-12c0-4-4-8-8-8z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <h3 style="color:var(--cream); font-size:18px; margin-bottom:12px; font-family:'Playfair Display',serif;">Source Selection</h3>
+          <p style="color:rgba(240,236,224,0.55); font-size:14px; line-height:1.75;">We partner directly with pistachio growers, selecting only the finest crop for flavor, color, and consistency.</p>
+        </div>
+        <div style="border:1px solid rgba(200,217,124,0.15); border-radius:2px; padding:40px 32px;" class="card-lift">
+          <div style="width:48px; height:48px; background:rgba(127,168,50,0.15); border-radius:2px; display:flex; align-items:center; justify-content:center; margin-bottom:24px;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c8d97c" stroke-width="1.5"><path d="M12 3v2M12 19v2M3 12H5M19 12h2M5.6 5.6l1.4 1.4M16.9 16.9l1.4 1.4M5.6 18.4l1.4-1.4M16.9 7.1l1.4-1.4"/><circle cx="12" cy="12" r="4"/></svg>
+          </div>
+          <h3 style="color:var(--cream); font-size:18px; margin-bottom:12px; font-family:'Playfair Display',serif;">Focused Processing</h3>
+          <p style="color:rgba(240,236,224,0.55); font-size:14px; line-height:1.75;">Each batch is processed in small runs with strict temperature control to preserve the natural pistachio flavor and vivid color.</p>
+        </div>
+        <div style="border:1px solid rgba(200,217,124,0.15); border-radius:2px; padding:40px 32px;" class="card-lift">
+          <div style="width:48px; height:48px; background:rgba(127,168,50,0.15); border-radius:2px; display:flex; align-items:center; justify-content:center; margin-bottom:24px;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c8d97c" stroke-width="1.5"><path d="M9 12l2 2 4-4M12 3a9 9 0 100 18A9 9 0 0012 3z"/></svg>
+          </div>
+          <h3 style="color:var(--cream); font-size:18px; margin-bottom:12px; font-family:'Playfair Display',serif;">Quality Assured</h3>
+          <p style="color:rgba(240,236,224,0.55); font-size:14px; line-height:1.75;">Every jar is tested for texture, aroma, and taste before it reaches your kitchen. No shortcuts, no artificial additives.</p>
+        </div>
+      </div>
+
+      <div class="text-center mt-14">
+        <a href="#about" class="btn-outline">Learn More →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── PRODUCTS ─── -->
+  <section id="products" style="background: var(--cream); padding: 96px 0;">
+    <div class="max-w-6xl mx-auto px-8">
+      <div class="text-center mb-16">
+        <p style="color:var(--pistachio); font-size:11px; letter-spacing:0.3em; text-transform:uppercase; font-weight:500;" class="mb-4">The Range</p>
+        <h2 style="font-size:clamp(32px,4vw,48px); color:var(--forest); font-weight:600;">
+          <em style="color:var(--pistachio); font-style:italic;">How We</em> Can Help
+        </h2>
+        <span class="wave-line"></span>
+      </div>
+
+      <div class="grid grid-cols-3 gap-8">
+
+        <!-- Card 1: Retail -->
+        <div style="background:white; border:1px solid rgba(43,58,28,0.08); border-radius:2px; overflow:hidden;" class="card-lift">
+          <div style="background:#e8f0d0; height:200px; display:flex; align-items:center; justify-content:center; overflow:hidden;">
+            <img src="https://placehold.co/360x200/c8d97c/2b3a1c?text=Retail+Jars" alt="Retail Pistachio Cream" style="width:100%; height:100%; object-fit:cover;" />
+          </div>
+          <div style="padding:28px;">
+            <p style="font-size:10px; color:var(--pistachio); letter-spacing:0.2em; text-transform:uppercase; font-weight:500; margin-bottom:8px;">For Cafés &amp; Retail</p>
+            <h3 style="font-size:20px; color:var(--forest); margin-bottom:12px; font-family:'Playfair Display',serif;">Red Label Classic</h3>
+            <p style="font-size:14px; color:var(--text-muted); line-height:1.7; margin-bottom:20px;">Our signature pistachio cream. Smooth, intensely nutty, with a naturally vibrant green hue that satisfies every consumer's taste.</p>
+            <a href="#contact" class="btn-primary" style="padding:10px 20px; font-size:11px;">Learn More</a>
+          </div>
+        </div>
+
+        <!-- Card 2: Food Service -->
+        <div style="background:white; border:1px solid rgba(43,58,28,0.08); border-radius:2px; overflow:hidden;" class="card-lift">
+          <div style="background:#d4e6b5; height:200px; display:flex; align-items:center; justify-content:center; overflow:hidden;">
+            <img src="https://placehold.co/360x200/9ab87c/2b3a1c?text=Food+Service" alt="Food Service Pistachio Cream" style="width:100%; height:100%; object-fit:cover;" />
+          </div>
+          <div style="padding:28px;">
+            <p style="font-size:10px; color:var(--pistachio); letter-spacing:0.2em; text-transform:uppercase; font-weight:500; margin-bottom:8px;">For Bakeries &amp; Patisseries</p>
+            <h3 style="font-size:20px; color:var(--forest); margin-bottom:12px; font-family:'Playfair Display',serif;">Pastry Professional</h3>
+            <p style="font-size:14px; color:var(--text-muted); line-height:1.7; margin-bottom:20px;">Formulated for baking, filling, and cooking applications. Stable at high temperatures, ideal for croissants, tarts, and other solutions.</p>
+            <a href="#contact" class="btn-primary" style="padding:10px 20px; font-size:11px;">Learn More</a>
+          </div>
+        </div>
+
+        <!-- Card 3: Custom/Industrial -->
+        <div style="background:white; border:1px solid rgba(43,58,28,0.08); border-radius:2px; overflow:hidden;" class="card-lift">
+          <div style="background:#c5d9a0; height:200px; display:flex; align-items:center; justify-content:center; overflow:hidden;">
+            <img src="https://placehold.co/360x200/7fa832/f0ece0?text=Custom+Blend" alt="Custom Pistachio Cream" style="width:100%; height:100%; object-fit:cover;" />
+          </div>
+          <div style="padding:28px;">
+            <p style="font-size:10px; color:var(--pistachio); letter-spacing:0.2em; text-transform:uppercase; font-weight:500; margin-bottom:8px;">Custom Formulation</p>
+            <h3 style="font-size:20px; color:var(--forest); margin-bottom:12px; font-family:'Playfair Display',serif;">Private Label</h3>
+            <p style="font-size:14px; color:var(--text-muted); line-height:1.7; margin-bottom:20px;">Work with our team to create a uniquely yours pistachio spread — your recipe, your label, establishing lasting partnerships.</p>
+            <a href="#contact" class="btn-primary" style="padding:10px 20px; font-size:11px;">Learn More</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── US VS. THEM ─── -->
+  <section style="background: var(--cream-dark); padding: 96px 0;">
+    <div class="max-w-5xl mx-auto px-8">
+      <div class="mb-14">
+        <p style="color:var(--pistachio); font-size:11px; letter-spacing:0.3em; text-transform:uppercase; font-weight:500;" class="mb-4">Why Pistamore</p>
+        <h2 style="font-size:clamp(32px,4vw,48px); color:var(--forest); font-weight:600;">Us <em style="color:var(--pistachio); font-style:italic;">vs.</em> Them</h2>
+        <span class="wave-line left"></span>
+      </div>
+
+      <table style="width:100%; border-collapse:collapse;">
+        <colgroup>
+          <col style="width:28%">
+          <col style="width:18%">
+          <col style="width:18%">
+          <col style="width:18%">
+          <col style="width:18%">
+        </colgroup>
+        <thead>
+          <tr>
+            <th style="padding-bottom:32px; text-align:left;"></th>
+            <!-- Pistamore – highlighted -->
+            <th style="padding-bottom:32px;">
+              <div style="background:var(--forest); border-radius:2px; padding:20px 12px; display:flex; flex-direction:column; align-items:center; gap:10px;">
+                <div style="width:44px; height:44px; background:rgba(200,217,124,0.15); border-radius:50%; display:flex; align-items:center; justify-content:center;">
+                  <svg width="22" height="22" viewBox="0 0 20 20" fill="none"><ellipse cx="10" cy="10" rx="6" ry="8" stroke="#c8d97c" stroke-width="1.5"/></svg>
+                </div>
+                <span style="font-family:'Playfair Display',serif; font-size:14px; color:var(--pistachio); font-weight:600;">Pistamore</span>
+              </div>
+            </th>
+            <th style="padding-bottom:32px;">
+              <div style="padding:20px 12px; display:flex; flex-direction:column; align-items:center; gap:10px;">
+                <div style="width:44px; height:44px; background:rgba(43,58,28,0.06); border-radius:50%;"></div>
+                <span style="font-size:11px; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.1em;">Nut Butter</span>
+              </div>
+            </th>
+            <th style="padding-bottom:32px;">
+              <div style="padding:20px 12px; display:flex; flex-direction:column; align-items:center; gap:10px;">
+                <div style="width:44px; height:44px; background:rgba(43,58,28,0.06); border-radius:50%;"></div>
+                <span style="font-size:11px; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.1em; text-align:center;">Hazelnut Spread</span>
+              </div>
+            </th>
+            <th style="padding-bottom:32px;">
+              <div style="padding:20px 12px; display:flex; flex-direction:column; align-items:center; gap:10px;">
+                <div style="width:44px; height:44px; background:rgba(43,58,28,0.06); border-radius:50%;"></div>
+                <span style="font-size:11px; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.1em;">Cookie Butter</span>
+              </div>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Row -->
+          <tr style="border-top:1px solid rgba(43,58,28,0.1);">
+            <td style="padding:18px 0; font-size:12px; font-weight:500; text-transform:uppercase; letter-spacing:0.12em; color:var(--text-muted);">True Pistachio Flavor</td>
+            <td style="padding:18px 0; text-align:center;"><span style="color:var(--pistachio); font-size:18px; font-weight:700;">✓</span></td>
+            <td style="padding:18px 0; text-align:center;"><span style="color:rgba(43,58,28,0.2); font-size:16px;">✗</span></td>
+            <td style="padding:18px 0; text-align:center;"><span style="color:rgba(43,58,28,0.2); font-size:16px;">✗</span></td>
+            <td style="padding:18px 0; text-align:center;"><span style="color:rgba(43,58,28,0.2); font-size:16px;">✗</span></td>
+          </tr>
+          <tr style="border-top:1px solid rgba(43,58,28,0.1);">
+            <td style="padding:18px 0; font-size:12px; font-weight:500; text-transform:uppercase; letter-spacing:0.12em; color:var(--text-muted);">No Artificial Additives</td>
+            <td style="padding:18px 0; text-align:center;"><span style="color:var(--pistachio); font-size:18px; font-weight:700;">✓</span></td>
+            <td style="padding:18px 0; text-align:center;"><span style="color:var(--pistachio); font-size:18px; font-weight:700;">✓</span></td>
+            <td style="padding:18px 0; text-align:center;"><span style="color:rgba(43,58,28,0.2); font-size:16px;">✗</span></td>
+            <td style="padding:18px 0; text-align:center;"><span style="color:rgba(43,58,28,0.2); font-size:16px;">✗</span></td>
+          </tr>
+          <tr style="border-top:1px solid rgba(43,58,28,0.1);">
+            <td style="padding:18px 0; font-size:12px; font-weight:500; text-transform:uppercase; letter-spacing:0.12em; color:var(--text-muted);">Wholesale &amp; Custom Batch</td>
+            <td style="padding:18px 0; text-align:center;"><span style="color:var(--pistachio); font-size:18px; font-weight:700;">✓</span></td>
+            <td style="padding:18px 0; text-align:center;"><span style="color:rgba(43,58,28,0.2); font-size:16px;">✗</span></td>
+            <td style="padding:18px 0; text-align:center;"><span style="color:rgba(43,58,28,0.2); font-size:16px;">✗</span></td>
+            <td style="padding:18px 0; text-align:center;"><span style="color:rgba(43,58,28,0.2); font-size:16px;">✗</span></td>
+          </tr>
+          <tr style="border-top:1px solid rgba(43,58,28,0.1);">
+            <td style="padding:18px 0; font-size:12px; font-weight:500; text-transform:uppercase; letter-spacing:0.12em; color:var(--text-muted);">Bake-Stable Formula</td>
+            <td style="padding:18px 0; text-align:center;"><span style="color:var(--pistachio); font-size:18px; font-weight:700;">✓</span></td>
+            <td style="padding:18px 0; text-align:center;"><span style="color:rgba(43,58,28,0.2); font-size:16px;">✗</span></td>
+            <td style="padding:18px 0; text-align:center;"><span style="color:var(--pistachio); font-size:18px; font-weight:700;">✓</span></td>
+            <td style="padding:18px 0; text-align:center;"><span style="color:rgba(43,58,28,0.2); font-size:16px;">✗</span></td>
+          </tr>
+          <tr style="border-top:1px solid rgba(43,58,28,0.1); border-bottom:1px solid rgba(43,58,28,0.1);">
+            <td style="padding:18px 0; font-size:12px; font-weight:500; text-transform:uppercase; letter-spacing:0.12em; color:var(--text-muted);">Tastes Exceptional</td>
+            <td style="padding:18px 0; text-align:center;"><span style="color:var(--pistachio); font-size:18px; font-weight:700;">✓</span></td>
+            <td style="padding:18px 0; text-align:center;"><span style="color:var(--pistachio); font-size:18px; font-weight:700;">✓</span></td>
+            <td style="padding:18px 0; text-align:center;"><span style="color:var(--pistachio); font-size:18px; font-weight:700;">✓</span></td>
+            <td style="padding:18px 0; text-align:center;"><span style="color:var(--pistachio); font-size:18px; font-weight:700;">✓</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ─── WHOLESALE / GET IN TOUCH ─── -->
+  <section id="wholesale" style="background: var(--forest); padding: 96px 0;">
+    <div class="max-w-6xl mx-auto px-8">
+      <div class="grid grid-cols-2 gap-20 items-start">
+        <!-- Left -->
+        <div>
+          <p style="color:var(--pistachio); font-size:11px; letter-spacing:0.3em; text-transform:uppercase; font-weight:500;" class="mb-4">Wholesale Inquiries</p>
+          <h2 style="font-size:clamp(32px,4vw,48px); color:var(--cream); font-weight:600; line-height:1.1;" class="mb-6">
+            <em style="color:var(--pistachio); font-style:italic;">Get In</em><br/>Touch
+          </h2>
+          <span class="wave-line warm" style="margin:0 0 28px;"></span>
+          <p style="color:rgba(240,236,224,0.65); font-size:15px; line-height:1.8; max-width:400px;" class="mb-8">
+            Do you have a question or want to work with us?<br/>
+            We supply bakeries, patisseries, cafés, and food businesses across Los Angeles. Let's talk.
+          </p>
+          <div style="display:flex; flex-direction:column; gap:16px;">
+            <div style="display:flex; align-items:center; gap:14px;">
+              <div style="width:36px; height:36px; background:rgba(200,217,124,0.1); border-radius:2px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c8d97c" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .01h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+              </div>
+              <div>
+                <p style="font-size:11px; color:rgba(240,236,224,0.4); letter-spacing:0.15em; text-transform:uppercase; margin-bottom:2px;">Phone</p>
+                <p style="color:var(--cream); font-size:15px;">252-595-1000</p>
+              </div>
+            </div>
+            <div style="display:flex; align-items:center; gap:14px;">
+              <div style="width:36px; height:36px; background:rgba(200,217,124,0.1); border-radius:2px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c8d97c" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
+              <div>
+                <p style="font-size:11px; color:rgba(240,236,224,0.4); letter-spacing:0.15em; text-transform:uppercase; margin-bottom:2px;">Email</p>
+                <a href="mailto:info@pistamore.com" style="color:var(--cream); font-size:15px; text-decoration:none;">info@pistamore.com</a>
+              </div>
+            </div>
+            <div style="display:flex; align-items:center; gap:14px;">
+              <div style="width:36px; height:36px; background:rgba(200,217,124,0.1); border-radius:2px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c8d97c" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+              </div>
+              <div>
+                <p style="font-size:11px; color:rgba(240,236,224,0.4); letter-spacing:0.15em; text-transform:uppercase; margin-bottom:2px;">Location</p>
+                <p style="color:var(--cream); font-size:15px;">Los Angeles, CA</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Form -->
+        <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(200,217,124,0.15); border-radius:2px; padding:40px;">
+          <h3 style="font-family:'Playfair Display',serif; font-size:22px; color:var(--cream); margin-bottom:24px; font-weight:600;">Wholesale Inquiry</h3>
+          <form style="display:flex; flex-direction:column; gap:16px;">
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label style="display:block; font-size:11px; color:rgba(240,236,224,0.5); letter-spacing:0.15em; text-transform:uppercase; margin-bottom:6px;">First Name</label>
+                <input type="text" style="width:100%; background:rgba(255,255,255,0.07); border:1px solid rgba(200,217,124,0.2); color:var(--cream); padding:12px 14px; font-size:14px; border-radius:2px; outline:none;" />
+              </div>
+              <div>
+                <label style="display:block; font-size:11px; color:rgba(240,236,224,0.5); letter-spacing:0.15em; text-transform:uppercase; margin-bottom:6px;">Last Name</label>
+                <input type="text" style="width:100%; background:rgba(255,255,255,0.07); border:1px solid rgba(200,217,124,0.2); color:var(--cream); padding:12px 14px; font-size:14px; border-radius:2px; outline:none;" />
+              </div>
+            </div>
+            <div>
+              <label style="display:block; font-size:11px; color:rgba(240,236,224,0.5); letter-spacing:0.15em; text-transform:uppercase; margin-bottom:6px;">Business Name</label>
+              <input type="text" style="width:100%; background:rgba(255,255,255,0.07); border:1px solid rgba(200,217,124,0.2); color:var(--cream); padding:12px 14px; font-size:14px; border-radius:2px; outline:none;" />
+            </div>
+            <div>
+              <label style="display:block; font-size:11px; color:rgba(240,236,224,0.5); letter-spacing:0.15em; text-transform:uppercase; margin-bottom:6px;">Email</label>
+              <input type="email" style="width:100%; background:rgba(255,255,255,0.07); border:1px solid rgba(200,217,124,0.2); color:var(--cream); padding:12px 14px; font-size:14px; border-radius:2px; outline:none;" />
+            </div>
+            <div>
+              <label style="display:block; font-size:11px; color:rgba(240,236,224,0.5); letter-spacing:0.15em; text-transform:uppercase; margin-bottom:6px;">Message</label>
+              <textarea rows="4" style="width:100%; background:rgba(255,255,255,0.07); border:1px solid rgba(200,217,124,0.2); color:var(--cream); padding:12px 14px; font-size:14px; border-radius:2px; outline:none; resize:vertical;"></textarea>
+            </div>
+            <button type="submit" class="btn-gold" style="justify-content:center; margin-top:4px;">Send Inquiry →</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─── -->
+  <footer style="background:var(--cream); border-top:1px solid rgba(43,58,28,0.1); padding:60px 0 32px;">
+    <div class="max-w-6xl mx-auto px-8">
+      <div class="grid grid-cols-4 gap-12 mb-14">
+
+        <!-- Brand -->
+        <div class="col-span-1">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:16px;">
+            <div style="width:32px; height:32px; background:var(--forest); border-radius:2px; display:flex; align-items:center; justify-content:center;">
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><ellipse cx="10" cy="10" rx="6" ry="8" stroke="#c8d97c" stroke-width="1.5"/></svg>
+            </div>
+            <span style="font-family:'Playfair Display',serif; font-size:18px; font-weight:700; color:var(--forest);">Pistamore</span>
+          </div>
+          <p style="font-size:13px; color:var(--text-muted); line-height:1.75; max-width:200px;">Premium pistachio cream for bakeries &amp; cafés in Los Angeles, CA.</p>
+        </div>
+
+        <!-- Links -->
+        <div>
+          <p style="font-size:11px; font-weight:500; letter-spacing:0.2em; text-transform:uppercase; color:var(--forest); margin-bottom:16px;">Company</p>
+          <ul style="list-style:none; display:flex; flex-direction:column; gap:10px;">
+            <li><a href="#" style="font-size:13px; color:var(--text-muted); text-decoration:none; transition:color 0.2s;" onmouseover="this.style.color='var(--forest)'" onmouseout="this.style.color='var(--text-muted)'">About Us</a></li>
+            <li><a href="#" style="font-size:13px; color:var(--text-muted); text-decoration:none;" onmouseover="this.style.color='var(--forest)'" onmouseout="this.style.color='var(--text-muted)'">Our Story</a></li>
+            <li><a href="#" style="font-size:13px; color:var(--text-muted); text-decoration:none;" onmouseover="this.style.color='var(--forest)'" onmouseout="this.style.color='var(--text-muted)'">Recipes</a></li>
+            <li><a href="#" style="font-size:13px; color:var(--text-muted); text-decoration:none;" onmouseover="this.style.color='var(--forest)'" onmouseout="this.style.color='var(--text-muted)'">Careers</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p style="font-size:11px; font-weight:500; letter-spacing:0.2em; text-transform:uppercase; color:var(--forest); margin-bottom:16px;">Products</p>
+          <ul style="list-style:none; display:flex; flex-direction:column; gap:10px;">
+            <li><a href="#" style="font-size:13px; color:var(--text-muted); text-decoration:none;" onmouseover="this.style.color='var(--forest)'" onmouseout="this.style.color='var(--text-muted)'">Red Label Classic</a></li>
+            <li><a href="#" style="font-size:13px; color:var(--text-muted); text-decoration:none;" onmouseover="this.style.color='var(--forest)'" onmouseout="this.style.color='var(--text-muted)'">Pastry Professional</a></li>
+            <li><a href="#" style="font-size:13px; color:var(--text-muted); text-decoration:none;" onmouseover="this.style.color='var(--forest)'" onmouseout="this.style.color='var(--text-muted)'">Private Label</a></li>
+            <li><a href="#" style="font-size:13px; color:var(--text-muted); text-decoration:none;" onmouseover="this.style.color='var(--forest)'" onmouseout="this.style.color='var(--text-muted)'">Wholesale</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p style="font-size:11px; font-weight:500; letter-spacing:0.2em; text-transform:uppercase; color:var(--forest); margin-bottom:16px;">Contact</p>
+          <ul style="list-style:none; display:flex; flex-direction:column; gap:10px;">
+            <li style="font-size:13px; color:var(--text-muted);">Los Angeles, CA</li>
+            <li><a href="mailto:info@pistamore.com" style="font-size:13px; color:var(--text-muted); text-decoration:none;" onmouseover="this.style.color='var(--forest)'" onmouseout="this.style.color='var(--text-muted)'">info@pistamore.com</a></li>
+            <li style="font-size:13px; color:var(--text-muted);">252-595-1000</li>
+          </ul>
+          <!-- Social -->
+          <div style="display:flex; gap:12px; margin-top:20px;">
+            <a href="#" style="color:var(--text-muted); transition:color 0.2s;" onmouseover="this.style.color='var(--forest)'" onmouseout="this.style.color='var(--text-muted)'">
+              <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </a>
+            <a href="#" style="color:var(--text-muted); transition:color 0.2s;" onmouseover="this.style.color='var(--forest)'" onmouseout="this.style.color='var(--text-muted)'">
+              <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            </a>
+            <a href="#" style="color:var(--text-muted); transition:color 0.2s;" onmouseover="this.style.color='var(--forest)'" onmouseout="this.style.color='var(--text-muted)'">
+              <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.21 8.21 0 004.84 1.56V6.79a4.85 4.85 0 01-1.07-.1z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom bar -->
+      <div style="border-top:1px solid rgba(43,58,28,0.1); padding-top:24px; display:flex; align-items:center; justify-content:space-between;">
+        <p style="font-size:12px; color:var(--text-muted);">© 2025 Pistamore. All rights reserved. · Los Angeles, CA</p>
+        <div style="display:flex; gap:24px;">
+          <a href="#" style="font-size:12px; color:var(--text-muted); text-decoration:none;" onmouseover="this.style.color='var(--forest)'" onmouseout="this.style.color='var(--text-muted)'">Privacy Policy</a>
+          <a href="#" style="font-size:12px; color:var(--text-muted); text-decoration:none;" onmouseover="this.style.color='var(--forest)'" onmouseout="this.style.color='var(--text-muted)'">Terms of Service</a>
+          <a href="#" style="font-size:12px; color:var(--text-muted); text-decoration:none;" onmouseover="this.style.color='var(--forest)'" onmouseout="this.style.color='var(--text-muted)'">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
